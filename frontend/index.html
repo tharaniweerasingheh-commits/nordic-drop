@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nordic Drop — Finland Delivery</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    button { padding: 8px 14px; cursor: pointer; }
+    input { padding: 6px 10px; margin-right: 8px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Nordic Drop</h1>
+  <p>Order food & groceries across Finland.</p>
+
+  <div class="card">
+    <h3>Checkout Details</h3>
+    <input id="customerName" placeholder="Your name" value="Tharani" />
+    <input id="address" placeholder="Address (e.g. Hervanta, Tampere)" value="Hervanta, Tampere" />
+  </div>
+
+  <h2>Restaurants</h2>
+  <div id="restaurants">Loading...</div>
+
+  <h2>Orders</h2>
+  <div id="orders">Loading...</div>
+
+  <script>
+    const API = 'http://localhost:3000';
+
+    async function loadRestaurants() {
+      const res = await fetch(`${API}/restaurants`);
+      const data = await res.json();
+      const container = document.getElementById('restaurants');
+      container.innerHTML = '';
+
+      data.restaurants.forEach((r) => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        const itemsHtml = r.menu
+          .map(
+            (m) => `
+              <div>
+                ${m.name} — €${m.priceEur.toFixed(2)}
+                <button onclick="placeOrder('${r.id}', '${m.id}')">Order</button>
+              </div>
+            `
+          )
+          .join('');
+        div.innerHTML = `<strong>${r.name}</strong> (${r.city}) — Delivery €${r.deliveryFeeEur.toFixed(2)}<br/><br/>${itemsHtml}`;
+        container.appendChild(div);
+      });
+    }
+
+    async function placeOrder(restaurantId, itemId) {
+      const customerName = document.getElementById('customerName').value;
+      const address = document.getElementById('address').value;
+
+      const res = await fetch(`${API}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ restaurantId, itemId, customerName, address })
+      });
+
+      if (res.ok) {
+        await loadOrders();
+      } else {
+        alert('Could not place order');
+      }
+    }
+
+    async function loadOrders() {
+      const res = await fetch(`${API}/orders`);
+      const data = await res.json();
+      const container = document.getElementById('orders');
+      if (!data.orders.length) {
+        container.innerHTML = '<p>No orders yet.</p>';
+        return;
+      }
+      container.innerHTML = data.orders
+        .map(
+          (o) => `
+            <div class="card">
+              <strong>${o.id}</strong> — ${o.itemName} (${o.restaurantName})<br/>
+              Status: <strong>${o.status}</strong> | Total: €${o.totalEur.toFixed(2)} | To: ${o.address}
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    loadRestaurants();
+    loadOrders();
+  </script>
+</body>
+</html>
