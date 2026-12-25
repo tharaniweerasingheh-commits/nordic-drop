@@ -25,6 +25,13 @@ const restaurants = [
 ];
 
 const orders = [];
+const allowedStatuses = [
+  'CREATED',
+  'ACCEPTED',
+  'PREPARING',
+  'PICKED_UP',
+  'DELIVERED'
+];
 
 fastify.get('/health', async () => {
   return { status: 'ok', app: 'nordic-drop', country: 'FI' };
@@ -69,6 +76,27 @@ fastify.post('/orders', async (request, reply) => {
 
 fastify.get('/orders', async () => {
   return { orders };
+});
+
+fastify.patch('/orders/:id/status', async (request, reply) => {
+  const { id } = request.params;
+  const { status } = request.body || {};
+
+  if (!allowedStatuses.includes(status)) {
+    return reply.code(400).send({
+      error: 'Invalid status',
+      allowedStatuses
+    });
+  }
+
+  const order = orders.find((o) => o.id === id);
+  if (!order) {
+    return reply.code(404).send({ error: 'Order not found' });
+  }
+
+  order.status = status;
+  order.updatedAt = new Date().toISOString();
+  return order;
 });
 
 const start = async () => {
