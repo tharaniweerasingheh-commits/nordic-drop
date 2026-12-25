@@ -24,6 +24,8 @@ const restaurants = [
   }
 ];
 
+const orders = [];
+
 fastify.get('/health', async () => {
   return { status: 'ok', app: 'nordic-drop', country: 'FI' };
 });
@@ -35,6 +37,38 @@ fastify.get('/restaurants', async (request) => {
     (r) => r.city.toLowerCase() === String(city).toLowerCase()
   );
   return { restaurants: filtered };
+});
+
+fastify.post('/orders', async (request, reply) => {
+  const { restaurantId, itemId, customerName, address } = request.body || {};
+
+  const restaurant = restaurants.find((r) => r.id === restaurantId);
+  if (!restaurant) {
+    return reply.code(404).send({ error: 'Restaurant not found' });
+  }
+
+  const item = restaurant.menu.find((m) => m.id === itemId);
+  if (!item) {
+    return reply.code(404).send({ error: 'Menu item not found' });
+  }
+
+  const order = {
+    id: `ord_${Date.now()}`,
+    status: 'CREATED',
+    customerName: customerName || 'Guest',
+    address: address || 'Tampere',
+    restaurantName: restaurant.name,
+    itemName: item.name,
+    totalEur: Number((item.priceEur + restaurant.deliveryFeeEur).toFixed(2)),
+    createdAt: new Date().toISOString()
+  };
+
+  orders.push(order);
+  return reply.code(201).send(order);
+});
+
+fastify.get('/orders', async () => {
+  return { orders };
 });
 
 const start = async () => {
