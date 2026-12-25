@@ -3,92 +3,596 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nordic Drop — Finland Delivery</title>
+  <title>Nordic Drop — Finland Food & Grocery</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    button { padding: 8px 14px; cursor: pointer; }
-    input { padding: 6px 10px; margin-right: 8px; margin-bottom: 8px; }
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #009de0;
+      --brand-dark: #0077ad;
+      --accent: #ff6b35;
+      --mint: #10b981;
+      --amber: #f59e0b;
+      --violet: #6366f1;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 96px;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #0077ad 0%, #00b4d8 52%, #38bdf8 100%);
+      color: #fff;
+      padding: 32px 20px 44px;
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .hero h1 {
+      margin: 16px 0 6px;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.02rem;
+    }
+
+    .checkout-panel {
+      margin-top: -26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--brand);
+      background: #fff;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0 14px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .restaurant-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .banner {
+      height: 112px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: #fff;
+      position: relative;
+    }
+
+    .banner.tampere {
+      background: linear-gradient(135deg, #0f172a 0%, #0284c7 65%, #38bdf8 100%);
+    }
+
+    .banner.helsinki {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0ea5e9 62%, #34d399 100%);
+    }
+
+    .city-pill {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .meta-row strong {
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .menu-list {
+      padding: 12px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .food-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--brand-dark);
+      font-size: 0.92rem;
+    }
+
+    .btn-order {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-order:hover {
+      background: #ea580c;
+      transform: translateY(-1px);
+    }
+
+    .orders-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .st-CREATED { background: var(--brand); }
+    .st-ACCEPTED { background: var(--violet); }
+    .st-PREPARING { background: var(--amber); }
+    .st-PICKED_UP { background: var(--accent); }
+    .st-DELIVERED { background: var(--mint); }
+
+    .btn-status {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-status:hover {
+      background: #1e293b;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
-  <h1>Nordic Drop</h1>
-  <p>Order food & groceries across Finland.</p>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" fill="#fff" fill-opacity="0.25"/>
+            <path d="M7 12h10M12 7v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          NORDIC DROP • SUOMI
+        </div>
+        <div class="city-pill" id="orderCountBadge">0 active orders</div>
+      </div>
+      <h1>Fresh Nordic food & groceries, delivered fast.</h1>
+      <p>Instant ordering across Tampere & Helsinki with transparent EUR delivery fees.</p>
+    </div>
+  </header>
 
-  <div class="card">
-    <h3>Checkout Details</h3>
-    <input id="customerName" placeholder="Your name" value="Tharani" />
-    <input id="address" placeholder="Address (e.g. Hervanta, Tampere)" value="Hervanta, Tampere" />
-  </div>
+  <main class="container">
+    <section class="checkout-panel" aria-label="Checkout details">
+      <div class="field">
+        <label for="customerName">Customer Name</label>
+        <input id="customerName" placeholder="Your name" value="Tharani" />
+      </div>
+      <div class="field">
+        <label for="address">Delivery Address</label>
+        <input id="address" placeholder="e.g. Tekniikankatu, Tampere" value="Hervanta, Tampere" />
+      </div>
+      <div class="field">
+        <label for="cityFilter">City Filter</label>
+        <select id="cityFilter" onchange="syncChipsAndLoad()">
+          <option value="">All Finnish Cities</option>
+          <option value="Tampere">Tampere</option>
+          <option value="Helsinki">Helsinki</option>
+        </select>
+      </div>
+    </section>
 
-  <h2>Restaurants</h2>
-  <div id="restaurants">Loading...</div>
+    <div class="section-header">
+      <h2>Restaurants & Kitchens</h2>
+      <div class="chips" id="cityChips">
+        <button class="chip active" data-city="" onclick="selectCity('')">All</button>
+        <button class="chip" data-city="Tampere" onclick="selectCity('Tampere')">Tampere</button>
+        <button class="chip" data-city="Helsinki" onclick="selectCity('Helsinki')">Helsinki</button>
+      </div>
+    </div>
+    <div class="grid" id="restaurants">Loading...</div>
 
-  <h2>Orders</h2>
-  <div id="orders">Loading...</div>
+    <div class="section-header">
+      <h2>Live Orders</h2>
+    </div>
+    <div class="orders-stack" id="orders">Loading...</div>
+  </main>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    const API = 'http://localhost:3000';
+    const nextStatusMap = {
+      CREATED: "ACCEPTED",
+      ACCEPTED: "PREPARING",
+      PREPARING: "PICKED_UP",
+      PICKED_UP: "DELIVERED"
+    };
+
+    function foodSvg(itemId) {
+      if (itemId === "rulla") {
+        return `<svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+          <rect x="5" y="10" width="22" height="12" rx="6" fill="#f59e0b"/>
+          <path d="M9 13h14M10 19h12" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (itemId === "pulla") {
+        return `<svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="17" r="9" fill="#d97706"/>
+          <path d="M16 11a6 6 0 1 0 6 6" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return `<svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+        <path d="M6 16h20a10 10 0 0 1-20 0z" fill="#fb7185"/>
+        <circle cx="13" cy="13" r="2.2" fill="#34d399"/>
+        <circle cx="20" cy="12" r="2.2" fill="#38bdf8"/>
+      </svg>`;
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    function selectCity(city) {
+      document.getElementById("cityFilter").value = city;
+      document.querySelectorAll("#cityChips .chip").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-city") === city);
+      });
+      loadRestaurants();
+    }
+
+    function syncChipsAndLoad() {
+      const city = document.getElementById("cityFilter").value;
+      document.querySelectorAll("#cityChips .chip").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-city") === city);
+      });
+      loadRestaurants();
+    }
 
     async function loadRestaurants() {
-      const res = await fetch(`${API}/restaurants`);
-      const data = await res.json();
-      const container = document.getElementById('restaurants');
-      container.innerHTML = '';
+      const container = document.getElementById("restaurants");
+      try {
+        const city = document.getElementById("cityFilter").value;
+        const url = city
+          ? "/restaurants?city=" + encodeURIComponent(city)
+          : "/restaurants";
+        const res = await fetch(url);
+        const data = await res.json();
 
-      data.restaurants.forEach((r) => {
-        const div = document.createElement('div');
-        div.className = 'card';
-        const itemsHtml = r.menu
-          .map(
-            (m) => `
-              <div>
-                ${m.name} — €${m.priceEur.toFixed(2)}
-                <button onclick="placeOrder('${r.id}', '${m.id}')">Order</button>
-              </div>
-            `
-          )
-          .join('');
-        div.innerHTML = `<strong>${r.name}</strong> (${r.city}) — Delivery €${r.deliveryFeeEur.toFixed(2)}<br/><br/>${itemsHtml}`;
-        container.appendChild(div);
-      });
+        if (!data.restaurants.length) {
+          container.innerHTML = "<p>No restaurants in this city yet.</p>";
+          return;
+        }
+
+        container.innerHTML = data.restaurants
+          .map(function (r) {
+            const bannerClass = r.city.toLowerCase() === "helsinki" ? "helsinki" : "tampere";
+            const menuHtml = r.menu
+              .map(function (m) {
+                return (
+                  '<div class="menu-item">' +
+                  '<div class="menu-left">' +
+                  '<div class="food-thumb">' + foodSvg(m.id) + "</div>" +
+                  "<div>" +
+                  "<div><strong>" + m.name + "</strong></div>" +
+                  '<div class="price">€' + m.priceEur.toFixed(2) + "</div>" +
+                  "</div></div>" +
+                  '<button class="btn-order" onclick="placeOrder(\'' + r.id + "', '" + m.id + "')\">Order</button>" +
+                  "</div>"
+                );
+              })
+              .join("");
+
+            return (
+              '<article class="restaurant-card">' +
+              '<div class="banner ' + bannerClass + '">' +
+              '<div><div style="font-weight:800;font-size:1.12rem;">' + r.name + "</div></div>" +
+              '<span class="city-pill">' + r.city + "</span>" +
+              "</div>" +
+              '<div class="meta-row">' +
+              "<span>ETA <strong>" + r.etaMinutes + " min</strong></span>" +
+              "<span>Delivery <strong>€" + r.deliveryFeeEur.toFixed(2) + "</strong></span>" +
+              "</div>" +
+              '<div class="menu-list">' + menuHtml + "</div>" +
+              "</article>"
+            );
+          })
+          .join("");
+      } catch (err) {
+        container.innerHTML = "<p>Failed to load restaurants.</p>";
+        console.error(err);
+      }
     }
 
     async function placeOrder(restaurantId, itemId) {
-      const customerName = document.getElementById('customerName').value;
-      const address = document.getElementById('address').value;
+      const customerName = document.getElementById("customerName").value.trim() || "Guest";
+      const address = document.getElementById("address").value.trim() || "Tampere";
 
-      const res = await fetch(`${API}/orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ restaurantId, itemId, customerName, address })
+      const res = await fetch("/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          restaurantId: restaurantId,
+          itemId: itemId,
+          customerName: customerName,
+          address: address
+        })
       });
 
       if (res.ok) {
+        showToast("Order placed! Tracking live.");
         await loadOrders();
       } else {
-        alert('Could not place order');
+        showToast("Could not place order.");
+      }
+    }
+
+    async function advanceStatus(orderId, currentStatus) {
+      const nextStatus = nextStatusMap[currentStatus];
+      if (!nextStatus) return;
+
+      const res = await fetch("/orders/" + orderId + "/status", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: nextStatus })
+      });
+
+      if (res.ok) {
+        showToast("Order updated to " + nextStatus);
+        await loadOrders();
+      } else {
+        showToast("Could not update status.");
       }
     }
 
     async function loadOrders() {
-      const res = await fetch(`${API}/orders`);
-      const data = await res.json();
-      const container = document.getElementById('orders');
-      if (!data.orders.length) {
-        container.innerHTML = '<p>No orders yet.</p>';
-        return;
+      const container = document.getElementById("orders");
+      const badge = document.getElementById("orderCountBadge");
+      try {
+        const res = await fetch("/orders");
+        const data = await res.json();
+        const activeCount = data.orders.filter(function (o) {
+          return o.status !== "DELIVERED";
+        }).length;
+        badge.textContent = activeCount + (activeCount === 1 ? " active order" : " active orders");
+
+        if (!data.orders.length) {
+          container.innerHTML = '<div class="order-card">No orders yet — click <strong>Order</strong> on any dish above.</div>';
+          return;
+        }
+
+        container.innerHTML = data.orders
+          .slice()
+          .reverse()
+          .map(function (o) {
+            const nextStatus = nextStatusMap[o.status];
+            const actionHtml = nextStatus
+              ? '<button class="btn-status" onclick="advanceStatus(\'' + o.id + "', '" + o.status + "')\">Mark as " + nextStatus + "</button>"
+              : '<span class="status-pill st-DELIVERED">COMPLETED</span>';
+
+            return (
+              '<div class="order-card">' +
+              "<div>" +
+              '<div style="margin-bottom:6px;">' +
+              '<span class="status-pill st-' + o.status + '">' + o.status + "</span> " +
+              "<strong>" + o.itemName + "</strong> • " + o.restaurantName +
+              "</div>" +
+              '<div style="color:var(--muted);font-size:0.9rem;">' +
+              o.id + " • Total <strong>€" + o.totalEur.toFixed(2) + "</strong> • To " + o.address +
+              "</div></div>" +
+              "<div>" + actionHtml + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      } catch (err) {
+        container.innerHTML = "<p>Failed to load orders.</p>";
+        console.error(err);
       }
-      container.innerHTML = data.orders
-        .map(
-          (o) => `
-            <div class="card">
-              <strong>${o.id}</strong> — ${o.itemName} (${o.restaurantName})<br/>
-              Status: <strong>${o.status}</strong> | Total: €${o.totalEur.toFixed(2)} | To: ${o.address}
-            </div>
-          `
-        )
-        .join('');
     }
 
     loadRestaurants();
