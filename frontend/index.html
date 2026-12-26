@@ -38,7 +38,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 18px;
     }
@@ -65,7 +65,7 @@
 
     .hero h1 {
       margin: 16px 0 6px;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
       line-height: 1.15;
     }
 
@@ -108,7 +108,6 @@
       background: #f8fafc;
       color: var(--ink);
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
     .field input:focus,
@@ -117,13 +116,25 @@
       background: #fff;
     }
 
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 22px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 30px 0 14px;
+      margin: 0 0 14px;
     }
 
     .section-header h2 {
@@ -144,7 +155,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -173,75 +184,81 @@
     }
 
     .banner {
-      height: 112px;
+      height: 104px;
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       color: #fff;
-      position: relative;
     }
 
-    .banner.tampere {
-      background: linear-gradient(135deg, #0f172a 0%, #0284c7 65%, #38bdf8 100%);
-    }
-
-    .banner.helsinki {
-      background: linear-gradient(135deg, #1e1b4b 0%, #0ea5e9 62%, #34d399 100%);
-    }
+    .banner.tampere { background: linear-gradient(135deg, #0f172a 0%, #0284c7 65%, #38bdf8 100%); }
+    .banner.helsinki { background: linear-gradient(135deg, #1e1b4b 0%, #0ea5e9 62%, #34d399 100%); }
+    .banner.grocery-tampere { background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #34d399 100%); }
+    .banner.grocery-helsinki { background: linear-gradient(135deg, #14532d 0%, #16a34a 58%, #4ade80 100%); }
 
     .city-pill {
       background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(4px);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      opacity: 0.9;
+      margin-bottom: 3px;
     }
 
     .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-bottom: 1px solid #f1f5f9;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
     .meta-row strong {
       color: var(--ink);
-      font-size: 1.05rem;
+      font-size: 0.98rem;
     }
 
     .menu-list {
       padding: 12px 16px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .menu-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: #f8fafc;
       border: 1px solid #edf2f7;
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
 
     .menu-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .food-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -252,7 +269,7 @@
     .price {
       font-weight: 700;
       color: var(--brand-dark);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .btn-order {
@@ -260,16 +277,110 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       font-weight: 700;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
+      white-space: nowrap;
     }
 
-    .btn-order:hover {
-      background: #ea580c;
-      transform: translateY(-1px);
+    .btn-order:hover { background: #ea580c; }
+
+    .cart-card {
+      position: sticky;
+      top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
+
+    .cart-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+    }
+
+    .cart-store {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .cart-empty {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .totals {
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .totals-row.grand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--mint);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-checkout:hover { background: #059669; }
+    .btn-checkout:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+    .orders-section { margin-top: 34px; }
 
     .orders-stack {
       display: flex;
@@ -316,10 +427,6 @@
       cursor: pointer;
     }
 
-    .btn-status:hover {
-      background: #1e293b;
-    }
-
     .toast {
       position: fixed;
       right: 20px;
@@ -337,10 +444,7 @@
       z-index: 50;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -357,7 +461,7 @@
         <div class="city-pill" id="orderCountBadge">0 active orders</div>
       </div>
       <h1>Fresh Nordic food & groceries, delivered fast.</h1>
-      <p>Instant ordering across Tampere & Helsinki with transparent EUR delivery fees.</p>
+      <p>Browse restaurants & grocery aisles across Tampere and Helsinki, build your cart, and track live.</p>
     </div>
   </header>
 
@@ -373,7 +477,7 @@
       </div>
       <div class="field">
         <label for="cityFilter">City Filter</label>
-        <select id="cityFilter" onchange="syncChipsAndLoad()">
+        <select id="cityFilter" onchange="syncFiltersAndLoad()">
           <option value="">All Finnish Cities</option>
           <option value="Tampere">Tampere</option>
           <option value="Helsinki">Helsinki</option>
@@ -381,20 +485,46 @@
       </div>
     </section>
 
-    <div class="section-header">
-      <h2>Restaurants & Kitchens</h2>
-      <div class="chips" id="cityChips">
-        <button class="chip active" data-city="" onclick="selectCity('')">All</button>
-        <button class="chip" data-city="Tampere" onclick="selectCity('Tampere')">Tampere</button>
-        <button class="chip" data-city="Helsinki" onclick="selectCity('Helsinki')">Helsinki</button>
-      </div>
-    </div>
-    <div class="grid" id="restaurants">Loading...</div>
+    <div class="layout">
+      <div>
+        <div class="section-header">
+          <h2>Food & Grocery Aisles</h2>
+          <div class="chips" id="categoryChips">
+            <button class="chip active" data-category="" onclick="selectCategory('')">All</button>
+            <button class="chip" data-category="restaurant" onclick="selectCategory('restaurant')">Restaurants</button>
+            <button class="chip" data-category="grocery" onclick="selectCategory('grocery')">Groceries</button>
+          </div>
+        </div>
+        <div class="chips" id="cityChips" style="margin-bottom: 14px;">
+          <button class="chip active" data-city="" onclick="selectCity('')">All Cities</button>
+          <button class="chip" data-city="Tampere" onclick="selectCity('Tampere')">Tampere</button>
+          <button class="chip" data-city="Helsinki" onclick="selectCity('Helsinki')">Helsinki</button>
+        </div>
 
-    <div class="section-header">
-      <h2>Live Orders</h2>
+        <div class="grid" id="restaurants">Loading...</div>
+
+        <section class="orders-section">
+          <div class="section-header">
+            <h2>Live Orders</h2>
+          </div>
+          <div class="orders-stack" id="orders">Loading...</div>
+        </section>
+      </div>
+
+      <aside class="cart-card" aria-label="Shopping cart">
+        <h3>Your Basket</h3>
+        <div class="cart-store" id="cartStoreLabel">Add items from a store or kitchen</div>
+        <div id="cartItems">
+          <div class="cart-empty">Your basket is empty.<br/>Click <strong>+ Add</strong> on any item.</div>
+        </div>
+        <div class="totals" id="cartTotals" style="display:none;">
+          <div class="totals-row"><span>Subtotal</span><span id="subtotalVal">€0.00</span></div>
+          <div class="totals-row"><span>Delivery fee</span><span id="deliveryVal">€0.00</span></div>
+          <div class="totals-row grand"><span>Total</span><span id="totalVal">€0.00</span></div>
+        </div>
+        <button class="btn-checkout" id="placeOrderBtn" onclick="submitCartOrder()" disabled>Place Order</button>
+      </aside>
     </div>
-    <div class="orders-stack" id="orders">Loading...</div>
   </main>
 
   <div class="toast" id="toast"></div>
@@ -407,24 +537,29 @@
       PICKED_UP: "DELIVERED"
     };
 
+    let currentCategory = "";
+    let allVenues = [];
+    let cart = {
+      restaurantId: null,
+      restaurantName: null,
+      deliveryFeeEur: 0,
+      items: []
+    };
+
     function foodSvg(itemId) {
-      if (itemId === "rulla") {
-        return `<svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-          <rect x="5" y="10" width="22" height="12" rx="6" fill="#f59e0b"/>
-          <path d="M9 13h14M10 19h12" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-        </svg>`;
-      }
-      if (itemId === "pulla") {
-        return `<svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-          <circle cx="16" cy="17" r="9" fill="#d97706"/>
-          <path d="M16 11a6 6 0 1 0 6 6" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`;
-      }
-      return `<svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-        <path d="M6 16h20a10 10 0 0 1-20 0z" fill="#fb7185"/>
-        <circle cx="13" cy="13" r="2.2" fill="#34d399"/>
-        <circle cx="20" cy="12" r="2.2" fill="#38bdf8"/>
-      </svg>`;
+      const icons = {
+        rulla: '<rect x="5" y="10" width="22" height="12" rx="6" fill="#f59e0b"/><path d="M9 13h14M10 19h12" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>',
+        pulla: '<circle cx="16" cy="17" r="9" fill="#d97706"/><path d="M16 11a6 6 0 1 0 6 6" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>',
+        salmon: '<path d="M6 16h20a10 10 0 0 1-20 0z" fill="#fb7185"/><circle cx="13" cy="13" r="2.2" fill="#34d399"/><circle cx="20" cy="12" r="2.2" fill="#38bdf8"/>',
+        ruisleipa: '<rect x="6" y="10" width="20" height="12" rx="5" fill="#92400e"/><path d="M11 10v12M16 10v12M21 10v12" stroke="#78350f" stroke-width="1.5"/>',
+        maito: '<rect x="10" y="9" width="12" height="17" rx="2" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/><path d="M10 13l6-5 6 5" fill="#0284c7"/>',
+        kaura: '<rect x="8" y="8" width="16" height="18" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><circle cx="16" cy="17" r="4" fill="#d97706"/>',
+        kahvi: '<rect x="9" y="7" width="14" height="18" rx="2" fill="#7c2d12"/><rect x="11" y="12" width="10" height="6" rx="1" fill="#fde68a"/>',
+        lohi: '<path d="M6 19c4-8 14-8 20-2-4 5-14 6-20 2z" fill="#fb7185"/><path d="M11 16c2 2 5 2 8 1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+        rahka: '<path d="M9 12h14l-2 13H11L9 12z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><rect x="8" y="9" width="16" height="3.5" rx="1" fill="#0284c7"/>',
+        omena: '<circle cx="16" cy="18" r="8" fill="#ef4444"/><path d="M16 10c0-3 3-4 4-4" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>'
+      };
+      return '<svg width="28" height="28" viewBox="0 0 32 32" fill="none">' + (icons[itemId] || icons.salmon) + "</svg>";
     }
 
     function showToast(message) {
@@ -432,9 +567,15 @@
       el.textContent = message;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(function () {
-        el.classList.remove("show");
-      }, 2400);
+      showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2400);
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll("#categoryChips .chip").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-category") === cat);
+      });
+      loadRestaurants();
     }
 
     function selectCity(city) {
@@ -445,7 +586,7 @@
       loadRestaurants();
     }
 
-    function syncChipsAndLoad() {
+    function syncFiltersAndLoad() {
       const city = document.getElementById("cityFilter").value;
       document.querySelectorAll("#cityChips .chip").forEach(function (btn) {
         btn.classList.toggle("active", btn.getAttribute("data-city") === city);
@@ -457,31 +598,36 @@
       const container = document.getElementById("restaurants");
       try {
         const city = document.getElementById("cityFilter").value;
-        const url = city
-          ? "/restaurants?city=" + encodeURIComponent(city)
-          : "/restaurants";
-        const res = await fetch(url);
+        const params = new URLSearchParams();
+        if (city) params.set("city", city);
+        if (currentCategory) params.set("category", currentCategory);
+        const query = params.toString() ? "?" + params.toString() : "";
+
+        const res = await fetch("/restaurants" + query);
         const data = await res.json();
+        allVenues = data.restaurants;
 
         if (!data.restaurants.length) {
-          container.innerHTML = "<p>No restaurants in this city yet.</p>";
+          container.innerHTML = "<p>No stores or restaurants match this filter.</p>";
           return;
         }
 
         container.innerHTML = data.restaurants
           .map(function (r) {
-            const bannerClass = r.city.toLowerCase() === "helsinki" ? "helsinki" : "tampere";
+            const isGrocery = r.category === "grocery";
+            const bannerClass = isGrocery
+              ? (r.city.toLowerCase() === "helsinki" ? "grocery-helsinki" : "grocery-tampere")
+              : (r.city.toLowerCase() === "helsinki" ? "helsinki" : "tampere");
+
             const menuHtml = r.menu
               .map(function (m) {
                 return (
                   '<div class="menu-item">' +
                   '<div class="menu-left">' +
                   '<div class="food-thumb">' + foodSvg(m.id) + "</div>" +
-                  "<div>" +
-                  "<div><strong>" + m.name + "</strong></div>" +
-                  '<div class="price">€' + m.priceEur.toFixed(2) + "</div>" +
-                  "</div></div>" +
-                  '<button class="btn-order" onclick="placeOrder(\'' + r.id + "', '" + m.id + "')\">Order</button>" +
+                  "<div><div><strong>" + m.name + "</strong></div>" +
+                  '<div class="price">€' + m.priceEur.toFixed(2) + "</div></div></div>" +
+                  '<button class="btn-order" onclick="addToCart(\'' + r.id + "', '" + m.id + "')\">+ Add</button>" +
                   "</div>"
                 );
               })
@@ -490,7 +636,8 @@
             return (
               '<article class="restaurant-card">' +
               '<div class="banner ' + bannerClass + '">' +
-              '<div><div style="font-weight:800;font-size:1.12rem;">' + r.name + "</div></div>" +
+              '<div><span class="cat-tag">' + (isGrocery ? "Grocery Store" : "Restaurant") + "</span>" +
+              '<div style="font-weight:800;font-size:1.1rem;">' + r.name + "</div></div>" +
               '<span class="city-pill">' + r.city + "</span>" +
               "</div>" +
               '<div class="meta-row">' +
@@ -503,12 +650,98 @@
           })
           .join("");
       } catch (err) {
-        container.innerHTML = "<p>Failed to load restaurants.</p>";
+        container.innerHTML = "<p>Failed to load venues.</p>";
         console.error(err);
       }
     }
 
-    async function placeOrder(restaurantId, itemId) {
+    function addToCart(restaurantId, itemId) {
+      const venue = allVenues.find(function (v) { return v.id === restaurantId; });
+      if (!venue) return;
+      const item = venue.menu.find(function (m) { return m.id === itemId; });
+      if (!item) return;
+
+      if (cart.restaurantId && cart.restaurantId !== restaurantId) {
+        cart = {
+          restaurantId: venue.id,
+          restaurantName: venue.name,
+          deliveryFeeEur: venue.deliveryFeeEur,
+          items: []
+        };
+        showToast("Switched basket to " + venue.name);
+      } else if (!cart.restaurantId) {
+        cart.restaurantId = venue.id;
+        cart.restaurantName = venue.name;
+        cart.deliveryFeeEur = venue.deliveryFeeEur;
+      }
+
+      const existing = cart.items.find(function (i) { return i.itemId === item.id; });
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.items.push({ itemId: item.id, name: item.name, priceEur: item.priceEur, qty: 1 });
+      }
+      renderCart();
+      showToast("Added " + item.name + " to basket");
+    }
+
+    function updateQty(itemId, delta) {
+      const item = cart.items.find(function (i) { return i.itemId === itemId; });
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart.items = cart.items.filter(function (i) { return i.itemId !== itemId; });
+      }
+      if (!cart.items.length) {
+        cart = { restaurantId: null, restaurantName: null, deliveryFeeEur: 0, items: [] };
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const storeLabel = document.getElementById("cartStoreLabel");
+      const itemsEl = document.getElementById("cartItems");
+      const totalsEl = document.getElementById("cartTotals");
+      const btn = document.getElementById("placeOrderBtn");
+
+      if (!cart.items.length) {
+        storeLabel.textContent = "Add items from a store or kitchen";
+        itemsEl.innerHTML = '<div class="cart-empty">Your basket is empty.<br/>Click <strong>+ Add</strong> on any item.</div>';
+        totalsEl.style.display = "none";
+        btn.disabled = true;
+        return;
+      }
+
+      storeLabel.textContent = "From " + cart.restaurantName;
+      let subtotal = 0;
+
+      itemsEl.innerHTML = cart.items
+        .map(function (i) {
+          const line = i.priceEur * i.qty;
+          subtotal += line;
+          return (
+            '<div class="cart-item">' +
+            "<div><div><strong>" + i.name + "</strong></div>" +
+            '<div style="color:var(--muted);font-size:0.82rem;">€' + line.toFixed(2) + "</div></div>" +
+            '<div class="qty-controls">' +
+            '<button class="qty-btn" onclick="updateQty(\'' + i.itemId + '\', -1)">−</button>' +
+            "<span><strong>" + i.qty + "</strong></span>" +
+            '<button class="qty-btn" onclick="updateQty(\'' + i.itemId + '\', 1)">+</button>' +
+            "</div></div>"
+          );
+        })
+        .join("");
+
+      const total = subtotal + cart.deliveryFeeEur;
+      document.getElementById("subtotalVal").textContent = "€" + subtotal.toFixed(2);
+      document.getElementById("deliveryVal").textContent = "€" + cart.deliveryFeeEur.toFixed(2);
+      document.getElementById("totalVal").textContent = "€" + total.toFixed(2);
+      totalsEl.style.display = "block";
+      btn.disabled = false;
+    }
+
+    async function submitCartOrder() {
+      if (!cart.items.length) return;
       const customerName = document.getElementById("customerName").value.trim() || "Guest";
       const address = document.getElementById("address").value.trim() || "Tampere";
 
@@ -516,14 +749,18 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          restaurantId: restaurantId,
-          itemId: itemId,
+          restaurantId: cart.restaurantId,
           customerName: customerName,
-          address: address
+          address: address,
+          items: cart.items.map(function (i) {
+            return { itemId: i.itemId, qty: i.qty };
+          })
         })
       });
 
       if (res.ok) {
+        cart = { restaurantId: null, restaurantName: null, deliveryFeeEur: 0, items: [] };
+        renderCart();
         showToast("Order placed! Tracking live.");
         await loadOrders();
       } else {
@@ -561,7 +798,7 @@
         badge.textContent = activeCount + (activeCount === 1 ? " active order" : " active orders");
 
         if (!data.orders.length) {
-          container.innerHTML = '<div class="order-card">No orders yet — click <strong>Order</strong> on any dish above.</div>';
+          container.innerHTML = '<div class="order-card">No orders yet — add items to your basket and click <strong>Place Order</strong>.</div>';
           return;
         }
 
