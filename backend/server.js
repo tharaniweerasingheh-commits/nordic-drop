@@ -1,5 +1,21 @@
+const fs = require('fs');
 const path = require('path');
 const fastify = require('fastify')({ logger: true });
+
+const DATA_FILE = path.join(__dirname, 'orders.json');
+
+function loadOrdersFromFile() {
+  try {
+    if (!fs.existsSync(DATA_FILE)) return [];
+    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveOrdersToFile(ordersList) {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(ordersList, null, 2), 'utf8');
+}
 
 fastify.register(require('@fastify/static'), {
   root: path.join(__dirname, '..', 'frontend'),
@@ -30,7 +46,7 @@ const restaurants = [
   }
 ];
 
-const orders = [];
+let orders = loadOrdersFromFile();
 const allowedStatuses = [
   'CREATED',
   'ACCEPTED',
@@ -40,7 +56,7 @@ const allowedStatuses = [
 ];
 
 fastify.get('/health', async () => {
-  return { status: 'ok', app: 'nordic-drop', country: 'FI' };
+  return { status: 'ok', app: 'nordic-drop', country: 'FI', totalOrders: orders.length };
 });
 
 fastify.get('/restaurants', async (request) => {
@@ -77,6 +93,7 @@ fastify.post('/orders', async (request, reply) => {
   };
 
   orders.push(order);
+  saveOrdersToFile(orders);
   return reply.code(201).send(order);
 });
 
@@ -102,6 +119,7 @@ fastify.patch('/orders/:id/status', async (request, reply) => {
 
   order.status = status;
   order.updatedAt = new Date().toISOString();
+  saveOrdersToFile(orders);
   return order;
 });
 
